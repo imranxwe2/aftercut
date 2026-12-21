@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath fill=%22%234973cc%22 d=%22M20 1A15.4 15.4 0 1 0 31 21 13.5 13.5 0 0 1 20 1Z%22/%3E%3C/svg%3E"><title>Aftercut — YouTube Idea Machine</title>
+<link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script>
+<body>
+<header><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" stroke="none" d="M20 1A15.4 15.4 0 1 0 31 21 13.5 13.5 0 0 1 20 1Z"/><path fill="#eff7ff" stroke="none" d="M24 3q.6 6 6 7-5.4.8-6 7-.8-6.2-6-7 5-.9 6-7"/></svg>Aftercut</div></header>
+<main id="editor">
+<h1>What did you make<em>?</em></h1>
+<p>Turn a film or song into YouTube titles, descriptions and hashtags.</p>
+<div class="tabs"><button aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 10h18v10H3zM3 10 2 6l18-4 1 4zM7 5l3 3m3-4 3 3"/></svg>Film</button>
+<button aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/></svg>Music</button></div>
+<input type="file" hidden id="file" accept="video/*"><button class="drop"><svg id="waves" viewBox="0 0 680 164" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g"><stop stop-color="#355db5"/><stop offset=".18" stop-color="#4973cc"/><stop offset=".37" stop-color="#354fac" stop-opacity="0"/><stop offset=".63" stop-color="#354fac" stop-opacity="0"/><stop offset=".86" stop-color="#4973cc"/><stop offset="1" stop-color="#355db5"/></linearGradient></defs></svg>
+<svg class="upload" viewBox="0 0 24 24"><path d="M7 16H6a5 5 0 0 1-1-10 7 7 0 0 1 13 2 4 4 0 1 1 0 8h-1M12 21V10m-4 4 4-4 4 4"/></svg>
+<strong>Upload video</strong><small>Optional · Recommended for better suggestions</small></button>
+<div id="clip" hidden><img alt="" id="thumbnail"><div><strong id="filename"></strong><small id="fileinfo"></small></div><button id="remove" aria-label="Remove video">Remove</button></div>
+<div id="analysis" role="status"></div>
+<div class="row"><label for="topic">What's it about?</label></div>
+<textarea id="topic" maxlength="1800" placeholder="A lone traveler returns to a city that only appears at night…"></textarea>
+<div class="row"><label for="instructions">Custom instructions</label><button id="suggest"><svg viewBox="0 0 24 24"><path d="M10 4Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 4M19 1Q19.5 5 23 5.5Q19.5 6 19 10Q18.5 6 15 5.5Q18.5 5 19 1"/></svg>Auto-suggest</button></div>
+<textarea id="instructions" maxlength="1200" placeholder="Set the tone, language or details to include…"></textarea>
+<button id="generate">Generate ideas <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+<div role="status" id="status"></div>
+<button id="reopen" hidden>View previous drafts →</button>
+<footer>Speech is transcribed on your device. Sampled frames and transcript text go to AI.</footer>
+<details class="access"><summary>AI connection</summary>
+<p>Use your own <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Gemini API key</a> for this tab. It passes through the server to Google for each request and isn't saved. Your provider's usage limits and charges apply.</p>
+<input type="password" id="key" aria-label="Gemini API key" autocomplete="off" placeholder="Gemini API key">
+<button id="useKey">Use key</button>
+</details>
+</main>
+<main id="results" hidden aria-labelledby="results-title">
+<div class="row tools"><button id="back"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Edit prompt</button>
+<button id="download"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download all (.txt)</button></div>
+<h1 tabindex="-1" id="results-title">Your ideas</h1>
+<p id="notice" hidden>Cloud AI is unavailable. These English templates follow limited instructions.</p>
+<section id="packages">
+<div id="directions" role="group" aria-label="Writing direction">
+<button aria-pressed="true">Familiar</button><button aria-pressed="false">Creative</button><button aria-pressed="false">Hybrid</button>
+</div>
+<div class="context"><p id="hint"></p><div id="sources"></div></div>
+<div id="cards"></div>
+</section>
+</main>
+<template id="choice">
+<article>
+<div class="row"><strong></strong><button class="copyAll">Copy all</button></div>
+<div class="field"><div class="row"><label>Title</label><button>Copy title</button></div><textarea rows="1"></textarea></div>
+<div class="field"><div class="row"><label>Description</label><button>Copy description</button></div><textarea rows="3"></textarea></div>
+<div class="field"><div class="row"><label>Hashtags</label><button>Copy hashtags</button></div><textarea rows="1"></textarea></div>
+</article>
+</template>
+<div id="toast" role="status"></div>
+</body></html>
+

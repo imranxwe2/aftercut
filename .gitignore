@@ -1,0 +1,13 @@
+node_modules/
+.env*
+.vercel/
+Aftercut-Colors.html
+Moon-Devs-Review.html
+*.png
+*.webm
+*.mp4
+.qa*
+public/vision.js
+public/model.json
+public/weights.bin
+public/speech/

@@ -1,0 +1,21 @@
+{
+  "name": "aftercut",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env.local server.js",
+    "test": "node --test",
+    "build": "node build.js"
+  },
+  "type": "module",
+  "dependencies": {
+    "@ai-sdk/google": "^4.0.147",
+    "@huggingface/transformers": "^3.8.1",
+    "@tensorflow-models/mobilenet": "^2.1.1",
+    "@tensorflow/tfjs": "^4.22.0",
+    "ai": "^7.1.16",
+    "esbuild": "^0.28.2",
+    "mediabunny": "^1.66.8",
+    "zod": "^4.6.7"
+  },
+  "private": true
+}

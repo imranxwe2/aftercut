@@ -1,0 +1,5 @@
+{"rewrites":[{"source":"/results","destination":"/index.html"}],"installCommand":"npm ci --ignore-scripts --no-audit --no-fund","buildCommand":"npm run build","outputDirectory":"public","functions":{"api/studio.js":{"maxDuration":60}},"headers":[{"source":"/(.*)","headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"no-referrer"},{"key":"Content-Security-Policy","value":"default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src blob:; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; style-src 'self' 'unsafe-inline'"}]}]}
+
+
+
+
